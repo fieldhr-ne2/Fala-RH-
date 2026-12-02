@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FALA RH | Central de Demandas</title>
+<style>
+:root{--orange:#ee4d2d;--ink:#252a31;--muted:#7b8491;--line:#e8ebef;--bg:#f6f7f9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,Arial,sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--orange);color:white;font-weight:650}
+button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}
+.app{display:flex;min-height:100vh}.side{width:238px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;flex-shrink:0}
+.brand{font-size:17px;font-weight:800;line-height:1.3;padding:5px 10px 25px}.brand span{color:var(--orange)}
+.nav{display:grid;gap:5px}.nav button{background:transparent;color:#59616d;text-align:left;font-weight:600}.nav button.active,.nav button:hover{background:#fff0ec;color:var(--orange)}
+.main{flex:1;min-width:0;padding:28px;max-width:1600px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted)}.user{color:#59616d;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+.metric-label{color:var(--muted);font-size:12px}.metric{font-size:29px;font-weight:800;margin-top:8px}.metric.orange{color:var(--orange)}
+.panel{margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+h2{font-size:16px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:white;min-width:0}
+.filters input{min-width:220px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:700;background:#fafbfc}td strong{font-size:13px}.link{color:var(--orange);font-weight:700;background:none;padding:0}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;background:#f1f3f5;color:#59616d}.pill.red{background:#fff0ed;color:#d83b21}.pill.yellow{background:#fff7df;color:#9b6b00}.pill.green{background:#e9f8ef;color:#20834b}
+.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.category{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 0}.empty{padding:30px;text-align:center;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:#17202b70;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-bg.show{display:flex}
+.modal{background:white;border-radius:16px;width:min(850px,100%);max-height:92vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.modal h2{font-size:20px}.x{background:#f1f3f5;color:#4b5563;padding:7px 11px}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.detail{background:#f8f9fb;padding:12px;border-radius:9px;min-width:0}.detail small{display:block;color:var(--muted);margin-bottom:5px}.detail b{overflow-wrap:anywhere}
+.section-title{font-weight:800;margin:18px 0 8px}.description{white-space:pre-wrap;line-height:1.55;background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:14px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field textarea{min-height:85px;resize:vertical;width:100%}.field input,.field select{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ticket-row{border:1px solid var(--line);padding:12px;border-radius:9px;margin:8px 0}
+.notice{padding:12px;border-radius:9px;background:#fff7e9;color:#805800;font-size:12px;margin-bottom:14px}
+@media(max-width:900px){.side{width:190px}.main{padding:18px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.side{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px 7px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.main{padding:15px}.cards{gap:8px}.card{padding:13px}.metric{font-size:24px}.grid2{grid-template-columns:1fr}.detail-grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><span>FALA RH</span><br>Central de Demandas<br><small style="font-size:11px;color:#9299a3">SOC-CE3</small></div>
+ <nav class="nav">
+  <button class="active" data-view="overview">Visão geral</button>
+  <button data-view="requests">Solicitações</button>
+  <button data-view="tickets">Tickets</button>
+  <button data-view="collaborators">Colaboradores</button>
+  <button data-view="reports">Relatórios</button>
+  <button data-view="users" id="usersNav" style="display:none">Usuários RH</button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="top"><div><h1 id="pageTitle">Visão geral</h1><div class="sub">Acompanhamento das demandas recebidas pelo RH</div></div><div class="user" id="userEmail">Validando acesso…</div></header>
+ <div id="error" class="notice" style="display:none"></div>
+ <section class="view active" id="overview">
+  <div class="cards" id="metrics"></div>
+  <div class="grid2">
+   <div class="panel"><div class="panel-head"><h2>Solicitações recentes</h2><button class="secondary" onclick="showView('requests')">Ver todas</button></div><div id="recent"></div></div>
+   <div class="panel"><div class="panel-head"><h2>SLA por categoria</h2></div><div id="categoryStats"></div></div>
+  </div>
+ </section>
+ <section class="view" id="requests">
+  <div class="panel"><div class="panel-head"><h2>Todas as solicitações</h2><div class="filters"><input id="searchReq" placeholder="Buscar protocolo, nome ou assunto" oninput="renderRequests()"><select id="statusFilter" onchange="renderRequests()"><option value="">Todos os status</option><option>ABERTO</option><option>EM ANÁLISE</option><option>AGUARDANDO RETORNO DO CORPORATIVO</option><option>CONCLUÍDO</option><option>REJEITADO</option><option>CANCELADO</option></select></div></div><div class="table-wrap" id="requestTable"></div></div>
+ </section>
+ <section class="view" id="tickets">
+  <div class="panel"><div class="panel-head"><h2>Tickets relacionados às solicitações</h2><button onclick="openTicketModal()">+ Cadastrar ticket</button></div><div class="sub" style="margin-bottom:14px">Associe protocolos internos ou corporativos a uma solicitação para acompanhar cada encaminhamento.</div><div class="table-wrap" id="ticketTable"></div></div>
+ </section>
+ <section class="view" id="collaborators">
+  <div class="panel"><div class="panel-head"><h2>Consulta de colaboradores</h2><input id="searchCol" placeholder="Buscar colaborador" oninput="renderCollaborators()"></div><div class="table-wrap" id="collabTable"></div></div>
+ </section>
+ <section class="view" id="reports">
+  <div class="grid2"><div class="panel"><h2>Indicadores de SLA</h2><div id="reportSla"></div></div><div class="panel"><h2>Volume por categoria</h2><div id="reportCategories"></div></div></div>
+ </section>
+ <section class="view" id="users">
+  <div class="panel"><div class="panel-head"><div><h2>Cadastro de usuários RH</h2><div class="sub">Exclusivo para Administradores principais.</div></div><button onclick="openUserModal()">+ Cadastrar RH</button></div>
+   <div class="notice">Administradores principais têm acesso total e podem cadastrar outros administradores. Administradores assistentes têm acesso total às rotinas, mas não podem cadastrar nem administrar usuários. Os três e-mails protegidos não podem ser rebaixados, bloqueados ou removidos.</div>
+   <div class="table-wrap" id="usersTable"></div>
+  </div>
+  <div class="panel"><h2>Administradores principais protegidos</h2><div class="category"><span>ana.cesario@shopee.com</span><b>Principal · protegido</b></div><div class="category"><span>thamyresm.queiroz@shopee.com</span><b>Principal · protegido</b></div><div class="category"><span>elisandra.nascimento@shopee.com</span><b>Principal · protegido</b></div></div>
+ </section>
+</main></div>
+<div class="modal-bg" id="requestModal"><div class="modal" id="requestModalContent"></div></div>
+<div class="modal-bg" id="userModal"><div class="modal">
+ <div class="modal-head"><div><h2>Cadastrar pessoa do RH</h2><div class="sub">Use o e-mail corporativo @shopee.com.</div></div><button class="x" onclick="closeModal('userModal')">✕</button></div>
+ <div class="field"><label>Nome</label><input id="newUserName" placeholder="Nome completo"></div>
+ <div class="field"><label>E-mail corporativo</label><input id="newUserEmail" type="email" placeholder="nome@shopee.com"></div>
+ <div class="field"><label>Perfil</label><select id="newUserRole"><option>ADMINISTRADOR ASSISTENTE</option><option>ADMINISTRADOR PRINCIPAL</option></select></div>
+ <div class="actions"><button onclick="saveUser()">Salvar usuário</button><button class="secondary" onclick="closeModal('userModal')">Cancelar</button></div>
+</div></div>
+<div class="modal-bg" id="ticketModal"><div class="modal">
+ <div class="modal-head"><div><h2>Cadastrar ticket</h2><div class="sub">Vincule o ticket a uma solicitação existente.</div></div><button class="x" onclick="closeModal('ticketModal')">✕</button></div>
+ <div class="field"><label>Solicitação</label><select id="ticketProtocol"></select></div>
+ <div class="field"><label>Número do ticket externo / corporativo</label><input id="ticketExternal" placeholder="Ex.: INC-123456"></div>
+ <div class="field"><label>Área / responsável de destino</label><input id="ticketArea" placeholder="Ex.: Folha de pagamento"></div>
+ <div class="field"><label>Assunto do ticket</label><input id="ticketSubject"></div>
+ <div class="field"><label>Descrição / motivo do encaminhamento</label><textarea id="ticketDescription"></textarea></div>
+ <div class="field"><label>Responsável</label><input id="ticketOwner" value="RH"></div>
+ <div class="field"><label>Observações</label><textarea id="ticketNotes"></textarea></div>
+ <div class="actions"><button onclick="saveTicket()">Salvar ticket</button><button class="secondary" onclick="closeModal('ticketModal')">Cancelar</button></div>
+</div></div>
+<script>
+let DATA={requests:[],tickets:[],collaborators:[],metrics:{},categories:[],canManageUsers:false};
+const PRINCIPAL='ADMINISTRADOR PRINCIPAL', ASSISTANT='ADMINISTRADOR ASSISTENTE';
+const $=id=>document.getElementById(id);
+function callServer(fn,args,success){const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
+ google.script.run.withSuccessHandler(v=>{buttons.forEach(b=>b.disabled=false);success&&success(v);})
+ .withFailureHandler(e=>{buttons.forEach(b=>b.disabled=false);showError(e.message||String(e));})[fn](...(args||[]));}
+function showError(msg){$('error').style.display='block';$('error').textContent=msg;}
+function load(){callServer('getDashboardData',[],d=>{DATA=d;$('userEmail').textContent=(d.user||'')+' · '+(d.role||'');$('usersNav').style.display=d.canManageUsers?'block':'none';renderAll();if(d.canManageUsers)loadUsers();});}
+function renderAll(){renderMetrics();renderRecent();renderCategoryStats();renderRequests();renderTickets();renderCollaborators();renderReports();}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ $('pageTitle').textContent=({overview:'Visão geral',requests:'Solicitações',tickets:'Tickets',collaborators:'Colaboradores',reports:'Relatórios',users:'Usuários RH'})[v];if(v==='users'&&DATA.canManageUsers)loadUsers();}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function metric(label,value,orange){return `<div class="card"><div class="metric-label">${label}</div><div class="metric ${orange?'orange':''}">${value??0}</div></div>`}
+function renderMetrics(){let m=DATA.metrics;$('metrics').innerHTML=metric('Total de solicitações',m.total)+metric('Em aberto',m.abertas)+metric('Concluídas',m.concluidas)+metric('SLA ultrapassado',m.atrasadas,true);}
+function pill(s){let c=s==='ULTRAPASSADO'?'red':s==='PRÓXIMO DO VENCIMENTO'?'yellow':s==='NO PRAZO'?'green':'';return `<span class="pill ${c}">${esc(s||'—')}</span>`}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(v){if(!v)return '—';let d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString('pt-BR');}
+function requestRows(items){if(!items.length)return '<div class="empty">Nenhuma solicitação encontrada.</div>';return `<table><thead><tr><th>PROTOCOLO</th><th>COLABORADOR</th><th>ASSUNTO</th><th>CATEGORIA</th><th>STATUS</th><th>SLA</th></tr></thead><tbody>${items.map(r=>`<tr><td><button class="link" onclick="openRequest('${esc(r.protocolo)}')">${esc(r.protocolo)}</button></td><td><strong>${esc(r.nome)}</strong><br><span class="sub">${esc(r.turno)}</span></td><td>${esc(r.assunto)}</td><td>${esc(r.categoria)}</td><td>${esc(r.status)}</td><td>${pill(r.slaStatus)}</td></tr>`).join('')}</tbody></table>`}
+function renderRecent(){$('recent').innerHTML=requestRows(DATA.requests.slice(0,5));}
+function renderRequests(){if(!$('requestTable'))return;let q=($('searchReq').value||'').toLowerCase(),s=$('statusFilter').value;
+ let a=DATA.requests.filter(r=>(!s||r.status===s)&&[r.protocolo,r.nome,r.assunto,r.resumo].join(' ').toLowerCase().includes(q));$('requestTable').innerHTML=requestRows(a);}
+function renderCategoryStats(){$('categoryStats').innerHTML=DATA.categories.map(c=>`<div class="category"><span>${esc(c.name)} <small class="sub">· SLA ${c.sla} dias úteis</small></span><b>${c.total} <small class="sub">(${c.overdue} atrasadas)</small></b></div>`).join('');}
+function renderReports(){$('reportSla').innerHTML=`<div class="category"><span>No prazo</span><b>${DATA.requests.filter(r=>r.slaStatus==='NO PRAZO').length}</b></div><div class="category"><span>Próximo do vencimento</span><b>${DATA.metrics.proximas||0}</b></div><div class="category"><span>Ultrapassado</span><b>${DATA.metrics.atrasadas||0}</b></div>`;
+ $('reportCategories').innerHTML=DATA.categories.map(c=>`<div class="category"><span>${esc(c.name)}</span><b>${c.total}</b></div>`).join('');}
+function openRequest(protocol){let r=DATA.requests.find(x=>x.protocolo===protocol);if(!r)return;
+ const contact=r.whatsapp?`<a href="https://wa.me/${phone(r.whatsapp)}?text=${encodeURIComponent('Olá, '+r.nome+'. Aqui é do RH. Estamos tratando sua solicitação '+r.protocolo+'.')}" target="_blank">Abrir WhatsApp</a>`:'Não informado';
+ $('requestModalContent').innerHTML=`<div class="modal-head"><div><div class="sub">${esc(r.protocolo)} · ${fmt(r.dataAbertura)}</div><h2>${esc(r.assunto)}</h2><div style="margin-top:8px">${pill(r.slaStatus)} <span class="pill">${esc(r.status)}</span></div></div><button class="x" onclick="closeModal('requestModal')">✕</button></div>
+ <div class="section-title">Dados do colaborador</div><div class="detail-grid">
+ ${detail('Nome',r.nome)}${detail('CPF',r.cpf)}${detail('WhatsApp',r.whatsapp)}${detail('E-mail pessoal',r.email)}${detail('Turno',r.turno)}${detail('Líder',r.lider)}
+ </div><div class="section-title">Problema apresentado</div><div class="description">${esc(r.resumo||'Não foi informado um resumo.')}</div>
+ ${r.descricao&&r.descricao!==r.resumo?`<div class="section-title">Informações complementares</div><div class="description">${esc(r.descricao)}</div>`:''}
+ ${r.anexos.length?`<div class="section-title">Anexos enviados</div>${r.anexos.map((a,i)=>`<div><a href="${esc(a)}" target="_blank">Abrir anexo ${i+1}</a></div>`).join('')}`:''}
+ <div class="section-title">Tickets vinculados</div>${r.tickets.length?r.tickets.map(t=>`<div class="ticket-row"><b>${esc(t.id)}</b> · ${esc(t.externo)} · ${esc(t.assunto)}<br><small>${esc(t.status)}</small></div>`).join(''):'<div class="sub">Nenhum ticket vinculado.</div>'}
+ <div class="section-title">Ações do RH</div><div class="field"><label>Status da solicitação</label><select id="editStatus">${['ABERTO','EM ANÁLISE','AGUARDANDO RETORNO DO CORPORATIVO','CONCLUÍDO','REJEITADO','CANCELADO'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></div>
+ <div class="field"><label>Resposta / registro interno do RH</label><textarea id="rhResponse" placeholder="Registre a resposta ou atualização..."></textarea></div>
+ <div class="actions"><button onclick="saveRequest('${esc(r.protocolo)}')">Salvar atualização</button><button class="secondary" onclick="openTicketModal('${esc(r.protocolo)}')">+ Criar ticket</button><button class="secondary" onclick="window.open('https://wa.me/${phone(r.whatsapp)}?text='+encodeURIComponent('Olá, '+${JSON.stringify(r.nome)}+'. Aqui é do RH. Estamos tratando sua solicitação ${esc(r.protocolo)}.'),'_blank')">WhatsApp</button></div>`;
+ $('requestModal').classList.add('show');}
+function detail(k,v){return `<div class="detail"><small>${k}</small><b>${esc(v||'Não informado')}</b></div>`}
+function phone(v){let n=String(v||'').replace(/\D/g,'');if(n&&!n.startsWith('55'))n='55'+n;return n;}
+function saveRequest(p){let status=$('editStatus').value,response=$('rhResponse').value;callServer('updateRequest',[p,{status,response}],()=>{closeModal('requestModal');load();});}
+function renderTickets(){let t=DATA.tickets||[];$('ticketTable').innerHTML=t.length?`<table><thead><tr><th>ID</th><th>PROTOCOLO</th><th>TICKET EXTERNO</th><th>ASSUNTO</th><th>STATUS</th></tr></thead><tbody>${t.map(x=>`<tr><td>${esc(x.ID_TICKET)}</td><td>${esc(x.PROTOCOLO)}</td><td>${esc(x.TICKET_CORPORATIVO)}</td><td>${esc(x.ASSUNTO)}</td><td>${esc(x.STATUS_TICKET)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum ticket cadastrado.</div>';}
+function openTicketModal(protocol){$('ticketProtocol').innerHTML=DATA.requests.map(r=>`<option value="${esc(r.protocolo)}" ${r.protocolo===protocol?'selected':''}>${esc(r.protocolo)} — ${esc(r.nome)} — ${esc(r.assunto)}</option>`).join('');$('ticketModal').classList.add('show');}
+function saveTicket(){let d={protocol:$('ticketProtocol').value,externalId:$('ticketExternal').value,area:$('ticketArea').value,subject:$('ticketSubject').value,description:$('ticketDescription').value,owner:$('ticketOwner').value,notes:$('ticketNotes').value};
+ callServer('createTicket',[d],id=>{closeModal('ticketModal');load();alert('Ticket cadastrado: '+id);});}
+function renderCollaborators(){let q=($('searchCol').value||'').toLowerCase(),a=DATA.collaborators.filter(c=>[c.name,c.cpf,c.email,c.shift].join(' ').toLowerCase().includes(q));
+ $('collabTable').innerHTML=a.length?`<table><thead><tr><th>COLABORADOR</th><th>CPF</th><th>WHATSAPP</th><th>TURNO</th><th>SOLICITAÇÕES</th><th>ABERTAS</th><th>CONCLUÍDAS</th><th>ÚLTIMA SOLICITAÇÃO</th></tr></thead><tbody>${a.map(c=>`<tr><td><strong>${esc(c.name)}</strong><br>${esc(c.email)}</td><td>${esc(c.cpf)}</td><td>${esc(c.whatsapp)}</td><td>${esc(c.shift)}</td><td>${c.total}</td><td>${c.open}</td><td>${c.closed}</td><td>${fmt(c.last)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum colaborador encontrado.</div>';}
+function loadUsers(){if(!DATA.canManageUsers)return;callServer('getRhUsers',[],users=>{const rows=users||[];$('usersTable').innerHTML=rows.length?`<table><thead><tr><th>NOME</th><th>E-MAIL</th><th>PERFIL</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody>${rows.map(u=>`<tr><td>${esc(u.name||'—')}</td><td>${esc(u.email)}</td><td><select ${u.protected?'disabled':''} onchange="changeUserRole('${esc(u.email)}',this.value)"><option ${u.role===PRINCIPAL?'selected':''}>${PRINCIPAL}</option><option ${u.role===ASSISTANT?'selected':''}>${ASSISTANT}</option></select>${u.protected?'<div class="sub">Protegido</div>':''}</td><td>${u.active?'Ativo':'Bloqueado'}</td><td>${u.protected?'<span class="sub">Sem ações</span>':`<button class="secondary" onclick="toggleUser('${esc(u.email)}',${u.active})">${u.active?'Bloquear':'Ativar'}</button>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum usuário cadastrado.</div>';});}
+function openUserModal(){$('newUserName').value='';$('newUserEmail').value='';$('newUserRole').value=ASSISTANT;$('userModal').classList.add('show');}
+function saveUser(){const d={name:$('newUserName').value,email:$('newUserEmail').value,role:$('newUserRole').value};callServer('createRhUser',[d],msg=>{closeModal('userModal');alert(msg);loadUsers();});}
+function changeUserRole(email,role){if(!confirm('Confirma alterar o perfil deste usuário?')){loadUsers();return;}callServer('updateRhUser',[email,'ROLE',role],loadUsers);}
+function toggleUser(email,active){const action=active?'BLOCK':'ACTIVATE';if(!confirm(active?'Bloquear este usuário?':'Reativar este usuário?'))return;callServer('updateRhUser',[email,action,''],loadUsers);}
+function closeModal(id){$(id).classList.remove('show')}
+window.addEventListener('click',e=>{if(e.target.classList.contains('modal-bg'))e.target.classList.remove('show')});
+load();
+</script>
+</body></html>
